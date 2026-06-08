@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FixKaro — Home Services, On Demand</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0f0e0d;
+    --ink2: #3a3834;
+    --ink3: #7a7670;
+    --cream: #f5f2ec;
+    --cream2: #ede9e0;
+    --cream3: #e0dbd0;
+    --orange: #e8490f;
+    --orange2: #ff6b35;
+    --orange-light: #fdf0eb;
+    --green: #1a6b3c;
+    --green-light: #e8f5ee;
+    --r: 6px;
+    --rl: 14px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 1.1rem 2.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--cream);
+    border-bottom: 1px solid var(--cream3);
+  }
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1.35rem;
+    color: var(--ink); text-decoration: none;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .logo-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--orange); display: inline-block; }
+  nav ul { list-style: none; display: flex; gap: 2rem; }
+  nav ul a { text-decoration: none; font-size: 0.9rem; color: var(--ink2); font-weight: 400; transition: color 0.2s; }
+  nav ul a:hover { color: var(--orange); }
+  .nav-cta {
+    background: var(--ink); color: var(--cream) !important;
+    padding: 0.5rem 1.2rem; border-radius: 99px; font-weight: 500 !important;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--orange) !important; color: #fff !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    padding: 8rem 2.5rem 5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--orange-light);
+    border: 1px solid #f0c4b0;
+    color: var(--orange);
+    font-size: 0.8rem; font-weight: 500;
+    padding: 0.4rem 1rem; border-radius: 99px;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.5s ease both;
+  }
+  .hero-tag-dot { width: 6px; height: 6px; background: var(--orange); border-radius: 50%; animation: pulse 1.5s infinite; }
+
+  @keyframes pulse { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:0.5; transform:scale(1.3); } }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    line-height: 1.05;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.5s 0.1s ease both;
+  }
+  h1 em { font-style: normal; color: var(--orange); }
+
+  .hero-sub {
+    font-size: 1.05rem; line-height: 1.7; color: var(--ink2);
+    max-width: 440px; margin-bottom: 2.5rem;
+    animation: fadeUp 0.5s 0.2s ease both;
+  }
+
+  .hero-actions {
+    display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp 0.5s 0.3s ease both;
+  }
+  .btn-primary {
+    background: var(--orange); color: #fff;
+    padding: 0.85rem 2rem; border-radius: 99px;
+    text-decoration: none; font-weight: 500; font-size: 0.95rem;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { background: #c73a09; transform: translateY(-1px); }
+  .btn-secondary {
+    color: var(--ink2); text-decoration: none;
+    font-size: 0.9rem; font-weight: 400;
+    display: inline-flex; align-items: center; gap: 6px;
+    transition: color 0.2s;
+  }
+  .btn-secondary:hover { color: var(--orange); }
+
+  .hero-trust {
+    display: flex; align-items: center; gap: 1rem; margin-top: 2.5rem;
+    animation: fadeUp 0.5s 0.4s ease both;
+  }
+  .avatars { display: flex; }
+  .avatars span {
+    width: 34px; height: 34px; border-radius: 50%;
+    border: 2px solid var(--cream);
+    margin-left: -10px; first-child { margin-left: 0; }
+    font-size: 0.7rem; font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff;
+  }
+  .avatars span:nth-child(1) { background: #e8490f; margin-left:0; }
+  .avatars span:nth-child(2) { background: #1a6b3c; }
+  .avatars span:nth-child(3) { background: #185fa5; }
+  .avatars span:nth-child(4) { background: #854f0b; }
+  .trust-text { font-size: 0.82rem; color: var(--ink3); line-height: 1.4; }
+  .trust-text strong { color: var(--ink); font-weight: 500; }
+
+  /* HERO VISUAL */
+  .hero-visual {
+    animation: fadeUp 0.5s 0.2s ease both;
+    position: relative;
+  }
+  .phone-mockup {
+    background: var(--ink);
+    border-radius: 28px;
+    padding: 2px;
+    max-width: 300px;
+    margin: 0 auto;
+    box-shadow: 0 40px 80px rgba(15,14,13,0.25);
+  }
+  .phone-inner {
+    background: var(--cream);
+    border-radius: 26px;
+    overflow: hidden;
+    padding: 1.5rem 1.2rem;
+    min-height: 520px;
+  }
+  .phone-status {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 1.2rem;
+  }
+  .phone-time { font-family: 'Syne', sans-serif; font-weight: 600; font-size: 0.8rem; }
+  .phone-icons { display: flex; gap: 6px; }
+  .phone-icons span { width: 16px; height: 8px; background: var(--ink); border-radius: 2px; opacity: 0.6; }
+  .phone-icons span:last-child { width: 12px; border-radius: 50%; }
+
+  .phone-greeting { font-size: 0.75rem; color: var(--ink3); margin-bottom: 4px; }
+  .phone-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.1rem; margin-bottom: 1.2rem; }
+
+  .phone-services {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 8px; margin-bottom: 1.2rem;
+  }
+  .phone-service {
+    background: #fff;
+    border-radius: 12px; padding: 0.8rem;
+    border: 1px solid var(--cream3);
+    cursor: pointer; transition: border-color 0.2s, transform 0.15s;
+  }
+  .phone-service:hover { border-color: var(--orange); transform: scale(1.02); }
+  .phone-service.active { border-color: var(--orange); background: var(--orange-light); }
+  .service-ico { font-size: 1.3rem; margin-bottom: 4px; }
+  .service-nm { font-size: 0.72rem; font-weight: 500; }
+  .service-pr { font-size: 0.65rem; color: var(--ink3); }
+
+  .phone-booking {
+    background: var(--ink);
+    border-radius: 14px; padding: 0.9rem 1rem;
+    color: var(--cream);
+  }
+  .booking-label { font-size: 0.65rem; opacity: 0.5; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+  .booking-pro { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .pro-avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--orange); display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 600; color: #fff; }
+  .pro-info .pname { font-size: 0.8rem; font-weight: 500; }
+  .pro-info .peta { font-size: 0.68rem; opacity: 0.5; }
+  .pro-stars { display: flex; gap: 2px; }
+  .star { color: #f5a623; font-size: 0.65rem; }
+  .booking-footer { display: flex; justify-content: space-between; align-items: center; }
+  .booking-price { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; }
+  .booking-btn {
+    background: var(--orange); color: #fff;
+    padding: 0.4rem 0.9rem; border-radius: 99px;
+    font-size: 0.72rem; font-weight: 500; cursor: pointer;
+    border: none; transition: background 0.2s;
+  }
+  .booking-btn:hover { background: var(--orange2); }
+
+  .floating-card {
+    position: absolute;
+    background: #fff;
+    border-radius: 14px;
+    padding: 0.7rem 0.9rem;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+    font-size: 0.78rem;
+    animation: float 3s ease-in-out infinite;
+  }
+  .floating-card.card1 { bottom: -20px; left: -60px; min-width: 160px; }
+  .floating-card.card2 { top: 30px; right: -50px; min-width: 140px; }
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  .fc-label { font-size: 0.65rem; color: var(--ink3); margin-bottom: 2px; }
+  .fc-val { font-weight: 600; color: var(--ink); }
+  .fc-val.green { color: var(--green); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* SERVICES */
+  .services {
+    background: #fff;
+    padding: 6rem 2.5rem;
+  }
+  .section-wrap { max-width: 1200px; margin: 0 auto; }
+  .section-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3rem; }
+  .section-eyebrow { font-size: 0.75rem; font-weight: 500; color: var(--orange); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.6rem; }
+  h2 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: clamp(1.8rem, 3vw, 2.5rem); line-height: 1.1; }
+  .section-link { font-size: 0.85rem; color: var(--ink3); text-decoration: none; display: flex; align-items: center; gap: 4px; transition: color 0.2s; }
+  .section-link:hover { color: var(--orange); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+  }
+  .service-card {
+    background: var(--cream);
+    border-radius: var(--rl);
+    padding: 1.5rem;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+    text-decoration: none; color: inherit;
+    display: block;
+  }
+  .service-card:hover { background: var(--orange-light); transform: translateY(-3px); }
+  .sc-icon { font-size: 2rem; margin-bottom: 1rem; }
+  .sc-name { font-family: 'Syne', sans-serif; font-weight: 600; font-size: 1rem; margin-bottom: 4px; }
+  .sc-price { font-size: 0.82rem; color: var(--ink3); margin-bottom: 0.8rem; }
+  .sc-arrow { font-size: 0.8rem; color: var(--ink3); transition: color 0.2s; }
+  .service-card:hover .sc-arrow { color: var(--orange); }
+
+  /* HOW IT WORKS */
+  .how {
+    padding: 6rem 2.5rem;
+    background: var(--cream);
+  }
+  .how-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .steps { display: flex; flex-direction: column; gap: 0; }
+  .step {
+    display: flex; gap: 1.2rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--cream3);
+    cursor: pointer;
+  }
+  .step:last-child { border-bottom: none; }
+  .step-n {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--cream2); color: var(--ink3);
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.85rem;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; transition: background 0.2s, color 0.2s;
+  }
+  .step:hover .step-n, .step.active .step-n { background: var(--orange); color: #fff; }
+  .step-body h3 { font-family: 'Syne', sans-serif; font-weight: 600; font-size: 1rem; margin-bottom: 4px; }
+  .step-body p { font-size: 0.88rem; color: var(--ink3); line-height: 1.6; }
+
+  .how-visual {
+    background: var(--ink);
+    border-radius: 24px;
+    padding: 2.5rem;
+    color: var(--cream);
+    min-height: 420px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .hv-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.4; margin-bottom: 0.5rem; }
+  .hv-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.5rem; margin-bottom: 2rem; line-height: 1.2; }
+  .hv-stat-row { display: flex; gap: 1rem; margin-bottom: 1.5rem; }
+  .hv-stat { flex: 1; background: rgba(255,255,255,0.07); border-radius: 12px; padding: 1rem; }
+  .hv-stat-val { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.4rem; color: var(--orange2); }
+  .hv-stat-lbl { font-size: 0.72rem; opacity: 0.5; margin-top: 2px; }
+  .hv-timeline { display: flex; flex-direction: column; gap: 0.6rem; }
+  .hv-event { display: flex; align-items: center; gap: 10px; }
+  .hv-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--orange); flex-shrink: 0; }
+  .hv-dot.done { background: var(--green); }
+  .hv-event-text { font-size: 0.82rem; opacity: 0.7; }
+  .hv-event-time { font-size: 0.75rem; opacity: 0.4; margin-left: auto; }
+
+  /* PRICING */
+  .pricing {
+    background: #fff;
+    padding: 6rem 2.5rem;
+  }
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .price-card {
+    border: 1px solid var(--cream3);
+    border-radius: var(--rl);
+    padding: 2rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .price-card:hover { border-color: var(--orange); transform: translateY(-3px); }
+  .price-card.featured {
+    background: var(--ink);
+    color: var(--cream);
+    border-color: var(--ink);
+  }
+  .price-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+  .price-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.1rem; margin-bottom: 4px; }
+  .price-desc { font-size: 0.82rem; color: var(--ink3); margin-bottom: 1.5rem; line-height: 1.5; }
+  .price-card.featured .price-desc { color: rgba(245,242,236,0.55); }
+  .price-amount { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 2rem; margin-bottom: 0.3rem; }
+  .price-note { font-size: 0.75rem; color: var(--ink3); margin-bottom: 1.5rem; }
+  .price-card.featured .price-note { color: rgba(245,242,236,0.45); }
+  .price-features { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; margin-bottom: 2rem; }
+  .price-features li { font-size: 0.85rem; display: flex; align-items: center; gap: 8px; }
+  .price-features li::before { content: '✓'; color: var(--green); font-weight: 700; font-size: 0.75rem; flex-shrink: 0; }
+  .price-card.featured .price-features li::before { color: var(--orange2); }
+  .price-cta {
+    display: block; text-align: center; text-decoration: none;
+    padding: 0.75rem; border-radius: 99px;
+    font-weight: 500; font-size: 0.9rem;
+    transition: all 0.2s;
+  }
+  .price-cta.outline { border: 1px solid var(--cream3); color: var(--ink); }
+  .price-cta.outline:hover { background: var(--cream); }
+  .price-cta.filled { background: var(--orange); color: #fff; }
+  .price-cta.filled:hover { background: #c73a09; }
+
+  /* TESTIMONIALS */
+  .testimonials {
+    background: var(--cream);
+    padding: 6rem 2.5rem;
+  }
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .testi-card {
+    background: #fff;
+    border-radius: var(--rl);
+    padding: 1.8rem;
+  }
+  .testi-stars { display: flex; gap: 3px; margin-bottom: 1rem; }
+  .testi-stars span { color: #f5a623; font-size: 0.85rem; }
+  .testi-quote { font-size: 0.92rem; line-height: 1.7; color: var(--ink2); margin-bottom: 1.5rem; font-style: italic; }
+  .testi-author { display: flex; align-items: center; gap: 10px; }
+  .ta-avatar {
+    width: 38px; height: 38px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 600; font-size: 0.75rem; color: #fff;
+  }
+  .ta-name { font-weight: 500; font-size: 0.85rem; }
+  .ta-loc { font-size: 0.75rem; color: var(--ink3); }
+
+  /* CTA */
+  .cta-section {
+    background: var(--ink);
+    padding: 6rem 2.5rem;
+    text-align: center;
+  }
+  .cta-section h2 { color: var(--cream); margin-bottom: 1rem; }
+  .cta-section p { color: rgba(245,242,236,0.55); font-size: 1rem; margin-bottom: 2.5rem; max-width: 480px; margin-inline: auto; line-height: 1.7; }
+  .cta-btns { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+  .btn-light { background: var(--cream); color: var(--ink); padding: 0.85rem 2rem; border-radius: 99px; text-decoration: none; font-weight: 500; transition: background 0.2s; }
+  .btn-light:hover { background: #fff; }
+  .btn-ghost { border: 1px solid rgba(255,255,255,0.2); color: var(--cream); padding: 0.85rem 2rem; border-radius: 99px; text-decoration: none; font-weight: 400; font-size: 0.9rem; transition: border-color 0.2s; }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.5); }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    border-top: 1px solid rgba(255,255,255,0.07);
+    padding: 3rem 2.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  footer .logo { color: var(--cream); }
+  .footer-links { display: flex; gap: 2rem; }
+  .footer-links a { color: rgba(245,242,236,0.45); font-size: 0.82rem; text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--cream); }
+  .footer-copy { color: rgba(245,242,236,0.3); font-size: 0.78rem; }
+
+  /* STATS BAR */
+  .stats-bar {
+    background: var(--orange);
+    padding: 1.2rem 2.5rem;
+    display: flex; justify-content: center; gap: 5rem; flex-wrap: wrap;
+  }
+  .stat-item { text-align: center; }
+  .stat-num { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.6rem; color: #fff; }
+  .stat-lbl { font-size: 0.75rem; color: rgba(255,255,255,0.7); margin-top: 2px; }
+
+  /* BADGE */
+  .badge {
+    display: inline-block;
+    background: var(--orange-light);
+    color: var(--orange);
+    font-size: 0.7rem; font-weight: 600;
+    padding: 3px 10px; border-radius: 99px;
+    text-transform: uppercase; letter-spacing: 0.06em;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+  .badge.dark { background: var(--orange); color: #fff; }
+
+  @media (max-width: 900px) {
+    nav ul { display: none; }
+    .hero { grid-template-columns: 1fr; gap: 3rem; padding-top: 6rem; }
+    .hero-visual { display: none; }
+    .how-grid { grid-template-columns: 1fr; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .testi-grid { grid-template-columns: 1fr; }
+    .stats-bar { gap: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="logo"><span class="logo-dot"></span>FixKaro</a>
+  <ul>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#" class="nav-cta">Book now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section style="padding-top: 0;">
+  <div class="hero">
+    <div class="hero-content">
+      <div class="hero-tag">
+        <span class="hero-tag-dot"></span>
+        Now live in Raipur
+      </div>
+      <h1>Your home,<br><em>fixed fast.</em></h1>
+      <p class="hero-sub">Book verified local professionals for plumbing, electrical, cleaning, and more. Confirmed in 60 seconds, at your door in under 2 hours.</p>
+      <div class="hero-actions">
+        <a href="#services" class="btn-primary">Book a service →</a>
+        <a href="#how" class="btn-secondary">See how it works ↓</a>
+      </div>
+      <div class="hero-trust">
+        <div class="avatars">
+          <span>RK</span><span>PM</span><span>AS</span><span>DV</span>
+        </div>
+        <div class="trust-text">
+          <strong>2,400+ happy customers</strong><br>
+          across Raipur &amp; surrounding areas
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="phone-mockup">
+        <div class="phone-inner">
+          <div class="phone-status">
+            <span class="phone-time">9:41</span>
+            <div class="phone-icons"><span></span><span></span><span style="width:6px;height:6px;border-radius:50%"></span></div>
+          </div>
+          <div class="phone-greeting">Good morning, Priya 👋</div>
+          <div class="phone-title">What needs fixing?</div>
+          <div class="phone-services">
+            <div class="phone-service active">
+              <div class="service-ico">🔧</div>
+              <div class="service-nm">Plumbing</div>
+              <div class="service-pr">from ₹299</div>
+            </div>
+            <div class="phone-service">
+              <div class="service-ico">⚡</div>
+              <div class="service-nm">Electrical</div>
+              <div class="service-pr">from ₹249</div>
+            </div>
+            <div class="phone-service">
+              <div class="service-ico">❄️</div>
+              <div class="service-nm">AC Repair</div>
+              <div class="service-pr">from ₹499</div>
+            </div>
+            <div class="phone-service">
+              <div class="service-ico">🧹</div>
+              <div class="service-nm">Cleaning</div>
+              <div class="service-pr">from ₹599</div>
+            </div>
+          </div>
+          <div class="phone-booking">
+            <div class="booking-label">Professional assigned</div>
+            <div class="booking-pro">
+              <div class="pro-avatar">RK</div>
+              <div class="pro-info">
+                <div class="pname">Ramesh Kumar</div>
+                <div class="peta">Arrives in ~25 min</div>
+              </div>
+              <div class="pro-stars">
+                <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+              </div>
+            </div>
+            <div class="booking-footer">
+              <div class="booking-price">₹349</div>
+              <button class="booking-btn">Confirm →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="floating-card card1">
+        <div class="fc-label">Today's bookings</div>
+        <div class="fc-val green">↑ 47 completed</div>
+      </div>
+      <div class="floating-card card2">
+        <div class="fc-label">Avg. wait time</div>
+        <div class="fc-val">24 mins</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item"><div class="stat-num">2,400+</div><div class="stat-lbl">Customers served</div></div>
+  <div class="stat-item"><div class="stat-num">150+</div><div class="stat-lbl">Verified pros</div></div>
+  <div class="stat-item"><div class="stat-num">4.8★</div><div class="stat-lbl">Average rating</div></div>
+  <div class="stat-item"><div class="stat-num">24 min</div><div class="stat-lbl">Avg. response time</div></div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-wrap">
+    <div class="section-header">
+      <div>
+        <div class="section-eyebrow">What we fix</div>
+        <h2>Every home service,<br>one platform</h2>
+      </div>
+      <a href="#" class="section-link">View all services →</a>
+    </div>
+    <div class="services-grid">
+      <a href="#" class="service-card">
+        <div class="sc-icon">🔧</div>
+        <div class="sc-name">Plumbing</div>
+        <div class="sc-price">from ₹299</div>
+        <div class="sc-arrow">Leaks, pipes, taps →</div>
+      </a>
+      <a href="#" class="service-card">
+        <div class="sc-icon">⚡</div>
+        <div class="sc-name">Electrical</div>
+        <div class="sc-price">from ₹249</div>
+        <div class="sc-arrow">Wiring, switches, fans →</div>
+      </a>
+      <a href="#" class="service-card">
+        <div class="sc-icon">❄️</div>
+        <div class="sc-name">AC Repair</div>
+        <div class="sc-price">from ₹499</div>
+        <div class="sc-arrow">Service, gas, cooling →</div>
+      </a>
+      <a href="#" class="service-card">
+        <div class="sc-icon">🧹</div>
+        <div class="sc-name">Deep Cleaning</div>
+        <div class="sc-price">from ₹599</div>
+        <div class="sc-arrow">Home, kitchen, bathroom →</div>
+      </a>
+      <a href="#" class="service-card">
+        <div class="sc-icon">🪚</div>
+        <div class="sc-name">Carpentry</div>
+        <div class="sc-price">from ₹349</div>
+        <div class="sc-arrow">Furniture, doors, shelves →</div>
+      </a>
+      <a href="#" class="service-card">
+        <div class="sc-icon">🎨</div>
+        <div class="sc-name">Painting</div>
+        <div class="sc-price">from ₹799</div>
+        <div class="sc-arrow">Walls, rooms, touch-ups →</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="section-wrap">
+    <div class="how-grid">
+      <div>
+        <div class="section-eyebrow">How it works</div>
+        <h2 style="margin-bottom: 2.5rem;">From tap to fixed,<br>in under 2 hours</h2>
+        <div class="steps">
+          <div class="step active">
+            <div class="step-n">1</div>
+            <div class="step-body">
+              <h3>Pick your service</h3>
+              <p>Choose from 6 categories. No login needed to browse prices and availability.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-n">2</div>
+            <div class="step-body">
+              <h3>Enter address &amp; time</h3>
+              <p>Tell us where you are and when works for you. OTP login — no passwords ever.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-n">3</div>
+            <div class="step-body">
+              <h3>We assign the best pro nearby</h3>
+              <p>Our system instantly matches you with a verified, rated professional in your area.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-n">4</div>
+            <div class="step-body">
+              <h3>Job done, pay by UPI or cash</h3>
+              <p>Pro arrives, completes the work. Pay via UPI, card, or cash — your choice.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="how-visual">
+        <div>
+          <div class="hv-label">Live booking dashboard</div>
+          <div class="hv-title">67 jobs in<br>progress right now</div>
+        </div>
+        <div class="hv-stat-row">
+          <div class="hv-stat">
+            <div class="hv-stat-val">94%</div>
+            <div class="hv-stat-lbl">Jobs completed same day</div>
+          </div>
+          <div class="hv-stat">
+            <div class="hv-stat-val">4.8</div>
+            <div class="hv-stat-lbl">Avg. customer rating</div>
+          </div>
+        </div>
+        <div class="hv-timeline">
+          <div class="hv-event">
+            <div class="hv-dot done"></div>
+            <div class="hv-event-text">Plumbing — Civil Lines ✓</div>
+            <div class="hv-event-time">2 min ago</div>
+          </div>
+          <div class="hv-event">
+            <div class="hv-dot done"></div>
+            <div class="hv-event-text">AC service — Shankar Nagar ✓</div>
+            <div class="hv-event-time">8 min ago</div>
+          </div>
+          <div class="hv-event">
+            <div class="hv-dot"></div>
+            <div class="hv-event-text">Electrical — Pandri · en route</div>
+            <div class="hv-event-time">Now</div>
+          </div>
+          <div class="hv-event">
+            <div class="hv-dot" style="background:#3a3834; opacity:0.3"></div>
+            <div class="hv-event-text">Deep clean — Telibandha · scheduled</div>
+            <div class="hv-event-time">2:30 PM</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="section-wrap">
+    <div style="text-align: center; margin-bottom: 1rem;">
+      <div class="section-eyebrow">Transparent pricing</div>
+      <h2>Pay per job. No surprises.</h2>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="price-icon">🔧</div>
+        <div class="price-name">Basic fixes</div>
+        <div class="price-desc">Tap repairs, switchboard faults, minor leaks. Quick 30–60 min jobs.</div>
+        <div class="price-amount">₹249+</div>
+        <div class="price-note">per visit · includes labour</div>
+        <ul class="price-features">
+          <li>Diagnosis included</li>
+          <li>30-day workmanship warranty</li>
+          <li>Genuine spare parts (billed extra)</li>
+          <li>UPI / cash accepted</li>
+        </ul>
+        <a href="#" class="price-cta outline">Book basic fix</a>
+      </div>
+      <div class="price-card featured">
+        <div class="price-icon">⚡</div>
+        <div class="price-name">Standard jobs <span class="badge dark">Popular</span></div>
+        <div class="price-desc">AC service, full electrical work, carpentry, deep cleaning. Most common.</div>
+        <div class="price-amount">₹499+</div>
+        <div class="price-note">per visit · all-in pricing</div>
+        <ul class="price-features">
+          <li>Priority pro assignment</li>
+          <li>60-day workmanship warranty</li>
+          <li>Free re-visit if issue persists</li>
+          <li>Live tracking via WhatsApp</li>
+        </ul>
+        <a href="#" class="price-cta filled">Book standard job</a>
+      </div>
+      <div class="price-card">
+        <div class="price-icon">🏠</div>
+        <div class="price-name">Home AMC</div>
+        <div class="price-desc">Annual maintenance contract. Quarterly check-ups + unlimited call-outs.</div>
+        <div class="price-amount">₹3,999</div>
+        <div class="price-note">per year · all services covered</div>
+        <ul class="price-features">
+          <li>4 scheduled check-ups/year</li>
+          <li>Unlimited emergency call-outs</li>
+          <li>Dedicated relationship manager</li>
+          <li>15% discount on all spare parts</li>
+        </ul>
+        <a href="#" class="price-cta outline">Get AMC plan</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="section-wrap">
+    <div style="text-align: center; margin-bottom: 0.5rem;">
+      <div class="section-eyebrow">What customers say</div>
+      <h2>Trusted across Raipur</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <p class="testi-quote">"Booked an electrician at 9am, he was at my door by 10:30. Fixed the entire board issue in 45 minutes. Paid by UPI. Couldn't be easier."</p>
+        <div class="testi-author">
+          <div class="ta-avatar" style="background: #e8490f;">PV</div>
+          <div>
+            <div class="ta-name">Priya Verma</div>
+            <div class="ta-loc">Civil Lines, Raipur</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <p class="testi-quote">"Our AC stopped working in May — the worst time. FixKaro had a technician here same afternoon. Recharged the gas and it's been perfect since."</p>
+        <div class="testi-author">
+          <div class="ta-avatar" style="background: #1a6b3c;">AS</div>
+          <div>
+            <div class="ta-name">Amit Sharma</div>
+            <div class="ta-loc">Shankar Nagar, Raipur</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <p class="testi-quote">"Got the annual AMC plan for our flat. The quarterly check-ups alone have saved us from two big plumbing disasters. Worth every rupee."</p>
+        <div class="testi-author">
+          <div class="ta-avatar" style="background: #185fa5;">DM</div>
+          <div>
+            <div class="ta-name">Deepa Mishra</div>
+            <div class="ta-loc">Telibandha, Raipur</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="section-eyebrow" style="color: rgba(232,73,15,0.8); margin-bottom: 1rem;">Ready to get started?</div>
+  <h2>Stop waiting. Get it fixed today.</h2>
+  <p>Join 2,400+ homeowners in Raipur who've stopped stressing about home repairs.</p>
+  <div class="cta-btns">
+    <a href="#services" class="btn-light">Book a service →</a>
+    <a href="#" class="btn-ghost">Become a pro partner</a>
+  </div>
+</section>
+
+<footer>
+  <a href="#" class="logo"><span class="logo-dot"></span>FixKaro</a>
+  <div class="footer-links">
+    <a href="#">Services</a>
+    <a href="#">For pros</a>
+    <a href="#">Pricing</a>
+    <a href="#">Contact</a>
+    <a href="#">Privacy</a>
+  </div>
+  <div class="footer-copy">© 2026 FixKaro. Raipur, Chhattisgarh.</div>
+</footer>
+
+<script>
+  document.querySelectorAll('.phone-service').forEach(el => {
+    el.addEventListener('click', () => {
+      document.querySelectorAll('.phone-service').forEach(s => s.classList.remove('active'));
+      el.classList.add('active');
+    });
+  });
+  document.querySelectorAll('.step').forEach(el => {
+    el.addEventListener('click', () => {
+      document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+      el.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
